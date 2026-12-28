@@ -108,6 +108,23 @@
         var(--sidebar-border);
     --color-sidebar-ring: 
         var(--sidebar-ring);
+    --color-brand: var(--brand-primary);
+    --color-brand-hover: var(--brand-primary-hover);
+    --color-brand-strong: var(--brand-primary-strong);
+    --color-brand-soft: var(--brand-primary-soft);
+    --color-brand-solid: var(--brand-primary-solid);
+    --color-on-brand-solid: var(--brand-on-primary-solid);
+    --color-brand-glow: var(--brand-glow);
+    --color-surface-page: var(--surface-page);
+    --color-surface-card: var(--surface-card);
+    --color-surface-muted: var(--surface-muted);
+    --color-surface-nav: var(--surface-nav);
+    --color-surface-menu: var(--surface-menu-mobile);
+    --color-content-strong: var(--text-strong);
+    --color-content: var(--text-base);
+    --color-content-muted: var(--text-muted);
+    --color-line: var(--border-default);
+    --color-line-subtle: var(--border-subtle);
 }
 
 :root {
@@ -175,6 +192,24 @@
         oklch(0.922 0 0);
     --sidebar-ring: 
         oklch(0.708 0 0);
+
+    --brand-primary: var(--color-cyan-700);
+    --brand-primary-hover: var(--color-cyan-800);
+    --brand-primary-strong: var(--color-cyan-800);
+    --brand-primary-soft: color-mix(in oklab, var(--color-cyan-700) 10%, transparent);
+    --brand-primary-solid: var(--color-cyan-300);
+    --brand-on-primary-solid: var(--color-gray-900);
+    --brand-glow: var(--color-cyan-400);
+    --surface-page: var(--color-gray-100);
+    --surface-card: var(--color-white);
+    --surface-muted: var(--color-gray-100);
+    --surface-nav: color-mix(in oklab, white 50%, transparent);
+    --surface-menu-mobile: color-mix(in oklab, #ABD5FF 90%, transparent);
+    --text-strong: var(--color-gray-950);
+    --text-base: var(--color-black);
+    --text-muted: var(--color-gray-700);
+    --border-default: var(--color-gray-400);
+    --border-subtle: var(--color-gray-300);
 }
 
 .dark {
@@ -240,6 +275,24 @@
         oklch(1 0 0 / 10%);
     --sidebar-ring: 
         oklch(0.556 0 0);
+
+    --brand-primary: var(--color-cyan-400);
+    --brand-primary-hover: var(--color-cyan-300);
+    --brand-primary-strong: var(--color-cyan-200);
+    --brand-primary-soft: color-mix(in oklab, var(--color-cyan-500) 10%, transparent);
+    --brand-primary-solid: var(--color-cyan-700);
+    --brand-on-primary-solid: var(--color-white);
+    --brand-glow: var(--color-cyan-400);
+    --surface-page: var(--color-gray-950);
+    --surface-card: color-mix(in oklab, var(--color-gray-950) 80%, transparent);
+    --surface-muted: var(--color-gray-800);
+    --surface-nav: color-mix(in oklab, var(--color-gray-800) 50%, transparent);
+    --surface-menu-mobile: color-mix(in oklab, #152636 90%, transparent);
+    --text-strong: var(--color-gray-300);
+    --text-base: var(--color-white);
+    --text-muted: var(--color-gray-300);
+    --border-default: var(--color-gray-700);
+    --border-subtle: var(--color-gray-800);
 }
 
 @layer base {

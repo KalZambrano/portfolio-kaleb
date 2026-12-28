@@ -63,7 +63,7 @@ const navItems = [
     <nav
       id="header-menu"
       aria-label="Main navigation"
-      class="fixed w-full h-dvh inset-0 bg-[#ABD5FF]/90 dark:bg-[#152636]/90 xl:rounded-full xl:text-xl lg:text-xl flex flex-col items-center justify-center gap-14 xl:gap-8 -translate-y-full transition-transform duration-300 target:translate-y-0 xl:static xl:h-auto xl:bg-white/50 xl:dark:bg-gray-800/50 xl:flex-row xl:translate-y-[initial] xl:w-auto xl:px-6 xl:py-1.5 xl:border-gray-200 xl:dark:border-gray-600 xl:border-2"
+      class="fixed w-full h-dvh inset-0 bg-surface-menu xl:rounded-full xl:text-xl lg:text-xl flex flex-col items-center justify-center gap-14 xl:gap-8 -translate-y-full transition-transform duration-300 target:translate-y-0 xl:static xl:h-auto xl:bg-surface-nav xl:flex-row xl:translate-y-[initial] xl:w-auto xl:px-6 xl:py-1.5 xl:border-gray-200 xl:dark:border-gray-600 xl:border-2"
     >
       {
         navItems.map((item) => (
@@ -76,7 +76,7 @@ const navItems = [
       <ThemeToogle />
       <a
         href="#header-nav"
-        class="xl:hidden absolute top-6 right-6 text-black dark:text-white"
+        class="xl:hidden absolute top-6 right-6 text-content"
         aria-label="Close button"
         rel="noopener noreferrer"
       >
@@ -85,7 +85,7 @@ const navItems = [
     </nav>
     <a
       href="#header-menu"
-      class="xl:hidden text-black dark:text-white"
+      class="xl:hidden text-content"
       aria-label="Burger menu button"
       rel="noopener noreferrer"
     >

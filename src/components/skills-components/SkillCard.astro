@@ -22,6 +22,6 @@ const {iconSrc, iconDark, title, level} = Astro.props
         : <img class="size-16" src={`/icons/${iconSrc}`} alt={`${title} icon`} loading="lazy" decoding="async"/>
     }
     {
-        (level && currentLocale) && <span class="rounded-full text-gray-700 dark:text-gray-300 bg-gray-100 dark:bg-gray-800 px-3 py-1 font-light text-sm transition-colors ease-in-out">{level[currentLocale]}</span>
+        (level && currentLocale) && <span class="rounded-full text-content-muted bg-surface-muted px-3 py-1 font-light text-sm transition-colors ease-in-out">{level[currentLocale]}</span>
     } 
 </article>
