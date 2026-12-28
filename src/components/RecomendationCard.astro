@@ -9,17 +9,27 @@ interface Props {
   organization: string;
   author: string;
   href: string;
+  viewLabel: string;
+  ariaLabel: string;
 }
 
-const { imageSrc, organization, author, href } = Astro.props;
+const { imageSrc, organization, author, href, viewLabel, ariaLabel } = Astro.props;
 
 const logo = getLogoImage(imageSrc);
 ---
 
 <article
-  class="border bg-white dark:bg-gray-950/80 border-gray-400 dark:border-gray-700 rounded-2xl group transition-colors ease-in-out"
+  class="border bg-surface-card border-line rounded-2xl group transition-colors ease-in-out"
 >
-  <a href={`/documents/${href}`} target="_blank" rel="noopener noreferrer">
+  <button
+    type="button"
+    data-document-open
+    data-document-src={`/documents/${href}`}
+    data-document-title={`${author} – ${organization}`}
+    aria-label={`${ariaLabel} ${author}, ${organization}`}
+    aria-haspopup="dialog"
+    class="w-full h-full text-left cursor-pointer rounded-2xl focus-visible:outline-2 focus-visible:outline-brand"
+  >
     <GlareHover
       client:idle
       glareColor="#2dffbc"
@@ -32,7 +42,7 @@ const logo = getLogoImage(imageSrc);
       className={"px-4"}
     >
       <div
-        class="flex flex-col items-center gap-4 group-hover:opacity-5 duration-300"
+        class="flex flex-col items-center gap-4 group-hover:opacity-20 group-focus-visible:opacity-20 duration-300"
       >
         <Image
           class="w-20 h-fit rounded-xl"
@@ -50,12 +60,11 @@ const logo = getLogoImage(imageSrc);
         </span>
       </div>
       <div
-        aria-label={`View document from ${organization}`}
-        class="group-hover:opacity-100 opacity-0 transition-opacity duration-200 ease-in-out text-cyan-600 absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"
+        aria-hidden="true"
+        class="group-hover:opacity-100 group-focus-visible:opacity-100 opacity-0 transition-opacity duration-200 ease-in-out text-brand absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 flex flex-col items-center text-center"
       >
         <MaximizeIcon class="size-16" />
-        <span class="text-center text-2xl font-bold">View</span>
       </div>
     </GlareHover>
-  </a>
+  </button>
 </article>

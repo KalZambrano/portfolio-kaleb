@@ -15,7 +15,16 @@
   },
   "SKILLS": {
     "SKILLS_TITLE": "Skills",
-    "SKILLS_SUBTITLE": "What can I do?"
+    "SKILLS_SUBTITLE": "What can I do?",
+    "CATEGORIES": {
+      "fundamentals": "Fundamentals",
+      "frontend": "Frontend",
+      "backend": "Backend",
+      "database": "Databases",
+      "cms": "CMS & No Code",
+      "tools": "Tools",
+      "cloud": "Deploy & Cloud"
+    }
   },
   "CERTIFICATES": {
     "CERTIFICATE_TITLE": "Certificates",
@@ -42,6 +51,17 @@
     "TITLE": "About me",
     "SUBTITLE": "Who am I?",
     "DESCRIPTION": "description"
+  },
+  "DOCUMENT_MODAL": {
+    "VIEW_CERTIFICATE": "View certificate",
+    "READ_RECOMMENDATION": "Read letter",
+    "OPEN_NEW_TAB": "Open in new tab",
+    "DOWNLOAD": "Download",
+    "CLOSE": "Close",
+    "LOADING": "Loading document...",
+    "ERROR": "Could not preview this document.",
+    "OPEN_CERTIFICATE_ARIA": "View certificate",
+    "OPEN_RECOMMENDATION_ARIA": "Read recommendation letter from"
   },
   "FOOTER_TITLE": "Made with ❤️ by"
 }

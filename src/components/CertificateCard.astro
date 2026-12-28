@@ -9,15 +9,17 @@ interface Props {
   title: string;
   href: string;
   skills: string[];
+  viewLabel: string;
+  ariaLabel: string;
 }
 
-const { imageSrc, organization, title, href, skills } = Astro.props;
+const { imageSrc, organization, title, href, skills, viewLabel, ariaLabel } = Astro.props;
 
 const logo = getLogoImage(imageSrc);
 ---
 
 <article
-  class="border bg-white dark:bg-gray-950/80 border-gray-400 dark:border-gray-700 rounded-2xl p-4 hover:scale-105 transition-all flex flex-col justify-between"
+  class="group relative border bg-surface-card border-line rounded-2xl p-4 hover:scale-105 transition-all flex flex-col justify-between"
 >
   <div class="flex items-center gap-4 mb-3">
     <Image
@@ -35,13 +37,12 @@ const logo = getLogoImage(imageSrc);
   </div>
   <div class="flex justify-between items-center gap-x-2">
     <div
-      class="flex gap-3 w-56 truncate overflow-hidden"
-      style="mask-image: linear-gradient(to right, black 90%, transparent);"
+      class="flex gap-3 truncate overflow-hidden"
     >
       {
         skills.map((skill) => (
           <span
-            class="rounded-full px-3 py-1 text-xs text-gray-700 dark:text-gray-300 bg-gray-100 dark:bg-gray-800 transition-colors ease-in-out"
+            class="rounded-full px-3 py-1 text-xs text-content-muted bg-surface-muted transition-colors ease-in-out"
             title={skill}
           >
             {skill}
@@ -49,15 +50,19 @@ const logo = getLogoImage(imageSrc);
         ))
       }
     </div>
-    <a
-      class="flex gap-x-1 items-center text-cyan-700 dark:text-cyan-500"
-      href={`/documents/${href}`}
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label={`Open certificate ${title} from ${organization}`}
+    <button
+      type="button"
+      data-document-open
+      data-document-src={`/documents/${href}`}
+      data-document-title={title}
+      aria-label={`${ariaLabel}: ${title} – ${organization}`}
+      aria-haspopup="dialog"
+      class="group/view shrink-0 cursor-pointer after:rounded-2xl focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-brand"
     >
-      View
-      <MaximizeIcon class="size-5" />
-    </a>
+      <MaximizeIcon
+        aria-hidden="true"
+        class="size-8 md:size-9 bg-gray-600/15 group-hover/view:bg-gray-600/40 group-focus-visible/view:bg-gray-600/40 p-1.5 rounded-md transition-colors"
+      />
+    </button>
   </div>
 </article>
