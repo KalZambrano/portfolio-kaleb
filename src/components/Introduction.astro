@@ -63,8 +63,8 @@ const i18n = getI18N({ currentLocale });
     />
     <TextType
       client:idle
-      colorText="text-cyan-500 dark:text-cyan-400"
-      className="text-cyan-500 dark:text-cyan-400 font-semibold text-xl md:text-3xl mb-8"
+      colorText="text-brand"
+      className="text-brand font-semibold text-xl md:text-3xl mb-8"
       text={[i18n.HERO_JOB]}
       typingSpeed={75}
       showCursor={true}
@@ -74,40 +74,45 @@ const i18n = getI18N({ currentLocale });
       {
         currentLocale === "es" ? (
           <>
-            <strong class="text-cyan-500 dark:text-cyan-200">
-              +2 años de experiencia
+            <strong class="text-brand-strong">
+              +3 años de experiencia
             </strong>
-            . Estudiante de Ingeniería de Sistemas e Informática de Lima, Perú
-            🇵🇪. Especializado en{" "}
-            <strong class="text-cyan-500 dark:text-cyan-200">
+            . Bachiller en Ingeniería de Sistemas e Informática de Lima, Perú
+            🇵🇪.
+            <br>
+            Cuento con experiencia en backend, integración de APIs y
+            aplicaciones full-stack, con especialización en{" "}
+            <strong class="text-brand-strong">
               desarrollo frontend
             </strong>{" "}
             y apasionado por crear aplicaciones web{" "}
-            <strong class="text-cyan-500 dark:text-cyan-200">
+            <strong class="text-brand-strong">
               únicas, modernas
             </strong>{" "}
             y con interfaces{" "}
-            <strong class="text-cyan-500 dark:text-cyan-200">
+            <strong class="text-brand-strong">
               fáciles de usar
             </strong>
             .
           </>
         ) : (
           <>
-            <strong class="text-cyan-500 dark:text-cyan-200">
-              +2 year of experience
+            <strong class="text-brand-strong">
+              +3 years of experience
             </strong>
-            . Systems and Computer Engineering student from Lima, Peru 🇵🇪.
-            Specialized in{" "}
-            <strong class="text-cyan-500 dark:text-cyan-200">
+            . Systems and Computer Engineering graduate from Lima, Peru 🇵🇪.
+            <br>
+            I have experience in backend development, API integration,
+            and full-stack applications, with a focus on{" "}
+            <strong class="text-brand-strong">
               frontend development
             </strong>{" "}
             and passionate about creating{" "}
-            <strong class="text-cyan-500 dark:text-cyan-200">
+            <strong class="text-brand-strong">
               unique, modern
             </strong>{" "}
             web applications with{" "}
-            <strong class="text-cyan-500 dark:text-cyan-200">
+            <strong class="text-brand-strong">
               user-friendly
             </strong>{" "}
             interfaces.
