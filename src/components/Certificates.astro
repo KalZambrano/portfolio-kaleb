@@ -25,6 +25,8 @@ const certificates = certificatesData.certificates;
           imageSrc={certificate.image}
           skills={certificate.skills}
           href={certificate.document}
+          viewLabel={i18n.DOCUMENT_MODAL.VIEW_CERTIFICATE}
+          ariaLabel={i18n.DOCUMENT_MODAL.OPEN_CERTIFICATE_ARIA}
         />
       ))
     }

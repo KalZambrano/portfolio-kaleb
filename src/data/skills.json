@@ -6,7 +6,7 @@
     },
     "middle": {
       "es": "Intermedio",
-      "en": "Middle"
+      "en": "Intermediate"
     },
     "basic": {
       "es": "Básico",
@@ -38,7 +38,7 @@
       {
         "name": "TypeScript",
         "icon": "typescript.svg",
-        "level": "middle"
+        "level": "advanced"
       }
     ],
 
@@ -68,7 +68,7 @@
       {
         "name": "Next.js",
         "icon": "nextjs_icon_dark.svg",
-        "level": "basic"
+        "level": "middle"
       }
     ],
 
@@ -108,7 +108,7 @@
       {
         "name": "Spring",
         "icon": "spring.svg",
-        "level": "basic"
+        "level": "middle"
       }
     ],
 

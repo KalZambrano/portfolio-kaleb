@@ -1,0 +1,265 @@
+---
+import ExternalLinkIcon from "@/assets/icons/external-link.svg";
+import DownloadIcon from "@/assets/icons/download.svg";
+import CloseIcon from "@/assets/icons/x.svg";
+import { getI18N } from "@/i18n";
+import { getLangFromUrl } from "@/i18n/utils";
+
+const lang = getLangFromUrl(Astro.url);
+const i18n = getI18N({ currentLocale: lang });
+const labels = i18n.DOCUMENT_MODAL;
+---
+
+<dialog
+  id="document-modal"
+  aria-labelledby="document-modal-title"
+  class="backdrop:bg-black/60 backdrop:backdrop-blur-sm rounded-2xl border border-line bg-surface-card text-content p-0 w-[min(95vw,920px)] max-h-[90vh] m-auto shadow-2xl overflow-hidden"
+>
+  <div class="flex flex-col w-full max-h-[90vh]">
+    <header
+      class="flex items-center justify-between gap-3 px-4 py-3 border-b border-line bg-surface-card shrink-0"
+    >
+      <h2
+        id="document-modal-title"
+        class="font-bold text-base md:text-lg truncate"
+      >
+      </h2>
+      <div class="flex items-center gap-2 shrink-0">
+        <a
+          id="document-modal-newtab"
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={labels.OPEN_NEW_TAB}
+          class="inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium border border-line hover:bg-surface-muted transition-colors focus-visible:outline-2 focus-visible:outline-brand"
+        >
+          <ExternalLinkIcon class="size-4" />
+          <span class="hidden sm:inline">{labels.OPEN_NEW_TAB}</span>
+        </a>
+        <a
+          id="document-modal-download"
+          href="#"
+          download
+          aria-label={labels.DOWNLOAD}
+          class="inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium bg-brand-solid text-on-brand-solid hover:opacity-90 transition-opacity focus-visible:outline-2 focus-visible:outline-brand"
+        >
+          <DownloadIcon class="size-4" aria-hidden="true" />
+          <span class="hidden sm:inline">{labels.DOWNLOAD}</span>
+        </a>
+        <button
+          id="document-modal-close"
+          type="button"
+          aria-label={labels.CLOSE}
+          class="inline-flex items-center justify-center rounded-lg p-1.5 border border-line hover:bg-surface-muted transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-brand"
+        >
+          <CloseIcon class="size-5" />
+        </button>
+      </div>
+    </header>
+    <div
+      id="document-modal-body"
+      class="flex-1 overflow-y-auto p-3 sm:p-5 bg-surface-page/60 flex flex-col items-center gap-4 min-h-[240px]"
+    >
+      <div
+        id="document-modal-loading"
+        class="hidden my-auto py-12 text-sm text-content-muted items-center gap-2"
+      >
+        <span
+          class="size-5 rounded-full border-2 border-brand border-t-transparent animate-spin"
+          aria-hidden="true"
+        ></span>
+        <span>{labels.LOADING}</span>
+      </div>
+      <div
+        id="document-modal-error"
+        class="hidden my-auto py-12 text-center text-sm text-content-muted"
+      >
+        {labels.ERROR}
+      </div>
+      <div
+        id="document-modal-pages"
+        class="w-full flex flex-col items-center gap-4"
+      >
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<script>
+  import type * as PdfJsLib from "pdfjs-dist";
+
+  let lastTrigger: HTMLElement | null = null;
+  let renderToken = 0;
+  let activeLoadingTask: PdfJsLib.PDFDocumentLoadingTask | null = null;
+  let pdfjsPromise: Promise<typeof PdfJsLib> | null = null;
+
+  function loadPdfJs(): Promise<typeof PdfJsLib> {
+    if (!pdfjsPromise) {
+      pdfjsPromise = Promise.all([
+        import("pdfjs-dist"),
+        import("pdfjs-dist/build/pdf.worker.min.mjs?url"),
+      ]).then(([pdfjsLib, workerMod]) => {
+        pdfjsLib.GlobalWorkerOptions.workerSrc = workerMod.default;
+        return pdfjsLib;
+      });
+    }
+    return pdfjsPromise;
+  }
+
+  function setLoading(visible: boolean) {
+    const el = document.getElementById("document-modal-loading");
+    if (!el) return;
+    el.classList.toggle("hidden", !visible);
+    el.classList.toggle("flex", visible);
+  }
+
+  function setError(visible: boolean) {
+    const el = document.getElementById("document-modal-error");
+    if (!el) return;
+    el.classList.toggle("hidden", !visible);
+  }
+
+  function cleanupRender() {
+    renderToken += 1;
+    if (activeLoadingTask) {
+      activeLoadingTask.destroy().catch(() => {});
+      activeLoadingTask = null;
+    }
+    const pagesEl = document.getElementById("document-modal-pages");
+    if (pagesEl) {
+      pagesEl.innerHTML = "";
+    }
+    setLoading(false);
+    setError(false);
+  }
+
+  async function renderPdf(src: string, token: number) {
+    const pagesEl = document.getElementById("document-modal-pages");
+    if (!pagesEl) return;
+
+    try {
+      const pdfjsLib = await loadPdfJs();
+      if (token !== renderToken) return;
+
+      const loadingTask = pdfjsLib.getDocument({ url: src });
+      activeLoadingTask = loadingTask;
+
+      const pdf = await loadingTask.promise;
+      if (token !== renderToken) {
+        loadingTask.destroy().catch(() => {});
+        return;
+      }
+
+      const targetWidth = pagesEl.clientWidth || 840;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      for (let pageNum = 1; pageNum <= pdf.numPages; pageNum += 1) {
+        const page = await pdf.getPage(pageNum);
+        if (token !== renderToken) return;
+
+        const baseViewport = page.getViewport({ scale: 1 });
+        const cssScale = targetWidth / baseViewport.width;
+        const viewport = page.getViewport({ scale: cssScale * dpr });
+
+        const canvas = document.createElement("canvas");
+        canvas.width = Math.floor(viewport.width);
+        canvas.height = Math.floor(viewport.height);
+        canvas.style.maxWidth = `${Math.floor(baseViewport.width * cssScale)}px`;
+        canvas.className = "w-full h-auto block rounded-lg shadow-md bg-white";
+
+        await page.render({ canvas, viewport }).promise;
+        if (token !== renderToken) return;
+
+        pagesEl.appendChild(canvas);
+      }
+
+      setLoading(false);
+    } catch (error) {
+      console.error("PDF preview failed:", error);
+      if (token !== renderToken) return;
+      setLoading(false);
+      setError(true);
+    }
+  }
+
+  function bindDialogEvents(dialog: HTMLDialogElement) {
+    if (dialog.dataset.bound === "true") return;
+    dialog.dataset.bound = "true";
+
+    const closeBtn = document.getElementById("document-modal-close");
+
+    closeBtn?.addEventListener("click", () => {
+      dialog.close();
+    });
+
+    dialog.addEventListener("click", (event) => {
+      if (event.target === dialog) {
+        dialog.close();
+      }
+    });
+
+    dialog.addEventListener("close", () => {
+      cleanupRender();
+      document.documentElement.classList.remove("overflow-hidden");
+      lastTrigger?.focus();
+      lastTrigger = null;
+    });
+  }
+
+  function initDocumentModal() {
+    const dialog = document.getElementById(
+      "document-modal"
+    ) as HTMLDialogElement | null;
+    if (dialog) {
+      bindDialogEvents(dialog);
+    }
+
+    if (document.documentElement.dataset.docModalBound === "true") return;
+    document.documentElement.dataset.docModalBound = "true";
+
+    document.addEventListener("click", (event) => {
+      const target = event.target as HTMLElement | null;
+      const trigger = target?.closest<HTMLElement>("[data-document-open]");
+      if (!trigger) return;
+
+      const src = trigger.dataset.documentSrc;
+      const title = trigger.dataset.documentTitle ?? "";
+      if (!src) return;
+
+      const activeDialog = document.getElementById(
+        "document-modal"
+      ) as HTMLDialogElement | null;
+      const titleEl = document.getElementById("document-modal-title");
+      const newtab = document.getElementById(
+        "document-modal-newtab"
+      ) as HTMLAnchorElement | null;
+      const download = document.getElementById(
+        "document-modal-download"
+      ) as HTMLAnchorElement | null;
+      const bodyEl = document.getElementById("document-modal-body");
+
+      if (!activeDialog || !titleEl || !newtab || !download) return;
+      bindDialogEvents(activeDialog);
+
+      cleanupRender();
+      const token = renderToken;
+
+      lastTrigger = trigger;
+      titleEl.textContent = title;
+      newtab.href = src;
+      download.href = src;
+      if (bodyEl) {
+        bodyEl.scrollTop = 0;
+      }
+
+      setLoading(true);
+      document.documentElement.classList.add("overflow-hidden");
+      activeDialog.showModal();
+
+      void renderPdf(src, token);
+    });
+  }
+
+  initDocumentModal();
+  document.addEventListener("astro:page-load", initDocumentModal);
+</script>

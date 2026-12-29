@@ -21,14 +21,14 @@ const { title, company, description, date, current = false } = Astro.props;
       >
         {
           current && (
-            <span class="animate-ping motion-reduce:animate-none absolute inline-flex size-full rounded-full bg-cyan-400/40" />
+            <span class="animate-ping motion-reduce:animate-none absolute inline-flex size-full rounded-full bg-brand-glow/40" />
           )
         }
         <span
-          class={`relative inline-flex size-[10px] rounded-full bg-cyan-400 ${current ? "shadow-[0_0_8px_2px_rgba(0,255,255,0.45)]" : ""}`}
+          class={`relative inline-flex size-[10px] rounded-full bg-brand-glow ${current ? "shadow-[0_0_8px_2px_rgba(0,255,255,0.45)]" : ""}`}
         ></span>
       </span>
-      <h3 class="text-xl font-bold text-cyan-400">{title}</h3>
+      <h3 class="text-xl font-bold text-brand">{title}</h3>
       <h4 class="font-semibold text-xl text-gray-600 dark:text-white">
         {company}
       </h4>

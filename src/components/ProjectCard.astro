@@ -21,10 +21,10 @@ const projectImage = getProjectImage(image);
 ---
 
 <article
-  class="border bg-white dark:bg-gray-950/80 border-gray-400 dark:border-gray-700 rounded-2xl w-full group transition-colors ease-in-out"
+  class="relative border border-l-4 border-l-brand md:border-l md:border-l-line bg-surface-card border-line rounded-2xl w-full group transition-colors ease-in-out"
 >
   <div
-    class="rounded-t-2xl"
+    class="hidden md:block rounded-t-2xl"
     style="mask-image: linear-gradient(black 70%, transparent);"
   >
     <Picture
@@ -40,12 +40,42 @@ const projectImage = getProjectImage(image);
       decoding="async"
     />
   </div>
-  <div class="flex flex-col justify-between p-5 h-52">
-    <div class="mb-4">
-      <h2 class="text-2xl font-bold mb-2 truncate" title={title}>{title}</h2>
-      <p class="dark:text-gray-400 line-clamp-3">{description}</p>
+  <div class="flex flex-col gap-3 p-4 md:p-5 md:h-52 md:justify-between md:gap-0">
+    <div class="md:mb-4">
+      <div class="flex items-start justify-between gap-3 mb-2">
+        <h2
+          class="text-lg md:text-2xl font-bold truncate min-w-0"
+          title={title}
+        >
+          <a
+            href={url}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="md:hidden inline-flex items-center gap-1 max-w-full hover:text-brand hover:underline"
+          >
+            <span class="truncate">{title} ↗</span>
+          </a>
+          <span class="hidden md:inline">{title}</span>
+        </h2>
+        {
+          github ? (
+            <a
+              target="_blank"
+              href={github}
+              aria-label={`${title} Github Repo`}
+              rel="noopener noreferrer"
+              class="md:hidden relative z-10 shrink-0"
+            >
+              <GitHub class="size-8 bg-gray-600/15 hover:bg-gray-600/40 p-1.5 rounded-md transition-colors" />
+            </a>
+          ) : null
+        }
+      </div>
+      <p class="dark:text-gray-400 line-clamp-2 md:line-clamp-3">{description}</p>
     </div>
-    <div class="flex justify-between">
+    <div
+      class="flex justify-between items-center border-t border-line-subtle pt-3 md:border-0 md:pt-0"
+    >
       <ul class="flex gap-2">
         {
           tecs.map((tec) => (
@@ -55,7 +85,7 @@ const projectImage = getProjectImage(image);
           ))
         }
       </ul>
-      <ul class="flex gap-2">
+      <ul class="hidden md:flex gap-2">
         {
           github ? (
             <li>

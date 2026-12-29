@@ -16,7 +16,7 @@ const recomendations = recomendationData.recomendations;
   subtitle={i18n.RECOMENDATIONS.RECOMENDATIONS_SUBTITLE}
 >
   <span
-    class="md:hidden text-xs text-gray-400 dark:text-gray-300 flex items-center gap-x-2 animate-pulse"
+    class="md:hidden text-xs text-content-muted flex items-center gap-x-2 animate-pulse"
     ><TapIcon class="size-6" />{
       i18n.RECOMENDATIONS.RECOMENDATIONS_TIP_MOBILE
     }</span
@@ -31,6 +31,8 @@ const recomendations = recomendationData.recomendations;
           organization={recomendation.organization}
           imageSrc={recomendation.image}
           href={recomendation.document}
+          viewLabel={i18n.DOCUMENT_MODAL.READ_RECOMMENDATION}
+          ariaLabel={i18n.DOCUMENT_MODAL.OPEN_RECOMMENDATION_ARIA}
         />
       ))
     }

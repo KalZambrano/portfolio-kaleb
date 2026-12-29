@@ -15,7 +15,16 @@
   },
   "SKILLS": {
     "SKILLS_TITLE": "Habilidades",
-    "SKILLS_SUBTITLE": "¿Qué puedo hacer?"
+    "SKILLS_SUBTITLE": "¿Qué puedo hacer?",
+    "CATEGORIES": {
+      "fundamentals": "Fundamentos",
+      "frontend": "Frontend",
+      "backend": "Backend",
+      "database": "Bases de datos",
+      "cms": "CMS y No Code",
+      "tools": "Herramientas",
+      "cloud": "Despliegue y Cloud"
+    }
   },
   "CERTIFICATES": {
     "CERTIFICATE_TITLE": "Certificados",
@@ -26,10 +35,33 @@
     "RECOMENDATIONS_SUBTITLE": "¿En qué he destacado?",
     "RECOMENDATIONS_TIP_MOBILE": "(Tap para ver)"
   },
+  "CONTACT": {
+    "SUBTITLE": "Escríbeme y lo conversamos.",
+    "BUTTON": "Escríbeme",
+    "MAIL_SUBJECT": "Contacto desde el portfolio",
+    "HEADLINE_LINES": [
+      "¿Tienes un proyecto",
+      "en mente? Hagamos",
+      "algo",
+      "juntos."
+    ],
+    "HEADLINE_ACCENT": "grande"
+  },
   "ABOUTME": {
     "TITLE": "Sobre mí",
     "SUBTITLE": "¿Quién soy?",
     "DESCRIPTION": "description"
+  },
+  "DOCUMENT_MODAL": {
+    "VIEW_CERTIFICATE": "Ver certificado",
+    "READ_RECOMMENDATION": "Leer recomendación",
+    "OPEN_NEW_TAB": "Abrir en nueva pestaña",
+    "DOWNLOAD": "Descargar",
+    "CLOSE": "Cerrar",
+    "LOADING": "Cargando documento...",
+    "ERROR": "No se pudo mostrar la vista previa del documento.",
+    "OPEN_CERTIFICATE_ARIA": "Ver certificado",
+    "OPEN_RECOMMENDATION_ARIA": "Leer carta de recomendación de"
   },
   "FOOTER_TITLE": "Hecho con ❤️ por"
 }
