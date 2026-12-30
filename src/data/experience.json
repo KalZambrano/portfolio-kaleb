@@ -1,4 +1,4 @@
-{
+﻿{
   "experience": [
     {
       "title": {
@@ -11,8 +11,8 @@
         "es": "Desarrollé múltiples sistemas y soluciones empresariales web y móviles, participando en el desarrollo Full-Stack. Trabajé en la construcción de interfaces, lógica de negocio e integración de servicios backend y gestión de bases de datos con SQL Server y Oracle."
       },
       "time": {
-        "en": "March - December 2026",
-        "es": "Marzo - Diciembre 2026"
+        "en": "March 2026 - Present",
+        "es": "Marzo 2026 - Actualidad"
       },
       "current": true
     },
