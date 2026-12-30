@@ -156,6 +156,11 @@
 
     "cloud": [
       {
+        "name": "AWS",
+        "icon": "aws_light.svg",
+        "iconDark": "aws_dark.svg"
+      },
+      {
         "name": "Vercel",
         "icon": "vercel.svg",
         "iconDark": "vercel_dark.svg"

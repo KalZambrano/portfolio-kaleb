@@ -1,16 +1,6 @@
 {
   "certificates": [
     {
-      "organization": "Neon House Led",
-      "image": "NHL_icon.webp",
-      "job_title": {
-        "es": "Desarrollador Web Jr.",
-        "en": "Junior Web Developer"
-      },
-      "skills": ["Laravel", "Hostinger"],
-      "document": "NHL_certificate.pdf"
-    },
-    {
       "organization": "Udemy",
       "image": "udemy-logo.webp",
       "job_title": {
